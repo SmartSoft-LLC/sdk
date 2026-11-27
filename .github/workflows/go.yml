@@ -1,0 +1,32 @@
+name: Go SDK
+on:
+  push:
+    paths:
+      - '.github/workflows/go.yml'
+      - 'spec/**'
+      - 'tools/**'
+      - 'tests/fixtures/**'
+      - 'sdk/go/**'
+  pull_request:
+    paths:
+      - '.github/workflows/go.yml'
+      - 'spec/**'
+      - 'tools/**'
+      - 'tests/fixtures/**'
+      - 'sdk/go/**'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ['1.22.x', '1.26.x']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache-dependency-path: sdk/go/go.mod
+      - run: python3 tools/generate/go.py --check
+      - run: go -C sdk/go build ./...
+      - run: go -C sdk/go test ./...
+      - run: python3 sdk/go/tools/check_coverage.py

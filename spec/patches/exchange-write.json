@@ -1,0 +1,267 @@
+[
+  {
+    "op": "replace",
+    "path": "/paths/~1cash~1open/post/responses/201",
+    "value": {
+      "description": "Положительный ответ на запрос создания операции",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "description": "Положительный ответ на запрос редактирования сущности",
+            "properties": {
+              "status": {
+                "type": "boolean",
+                "example": true,
+                "description": "Указатель ответа"
+              },
+              "http_code": {
+                "type": "integer",
+                "example": 201,
+                "description": "Код ответа"
+              },
+              "result": {
+                "type": "object",
+                "description": "Результат запроса",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "example": "Смена успешно открыта"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1cash~1close/post/responses/200",
+    "value": {
+      "description": "Положительный ответ на запрос создания операции",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "description": "Положительный ответ на запрос редактирования сущности",
+            "properties": {
+              "status": {
+                "type": "boolean",
+                "example": true,
+                "description": "Указатель ответа"
+              },
+              "http_code": {
+                "type": "integer",
+                "example": 200,
+                "description": "Код ответа"
+              },
+              "result": {
+                "type": "object",
+                "description": "Результат запроса",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "example": "Смена успешно закрыта"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1clients~1natural_persons~1bank_card~1{bank_card_id}/put/responses/200",
+    "value": {
+      "description": "Положительный ответ на создание сущности",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "boolean",
+                "example": true,
+                "description": "Указатель успешного ответа"
+              },
+              "http_code": {
+                "type": "integer",
+                "example": 200,
+                "description": "HTTP-код ответа"
+              },
+              "result": {
+                "type": "object",
+                "description": "Результат запроса — идентификаторы обновлённых/созданных сущностей",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "example": "Данные успешно обновлены"
+                  }
+                }
+              }
+            },
+            "required": [
+              "status",
+              "http_code",
+              "result"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1clients~1natural_persons/post/responses/201/content/application~1json/schema/properties/http_code/example",
+    "value": 201
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1clients~1legal_persons/post/responses/201/content/application~1json/schema/properties/http_code/example",
+    "value": 201
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1clients~1natural_persons/post/responses/201/content/application~1json/schema/properties/result/properties/natural_person_documents_id/nullable",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1clients~1natural_persons/post/responses/201/content/application~1json/schema/properties/result/properties/natural_person_loyalty_card_id/nullable",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1clients~1natural_persons/post/responses/201/content/application~1json/schema/properties/result/properties/natural_person_bank_cards_id",
+    "value": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "nullable": true,
+      "description": "ID банковских карт клиента."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1image~1upload/post/responses/201",
+    "value": {
+      "description": "Положительный ответ на запрос загрузки изображеия",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "boolean",
+                "example": true,
+                "description": "Указатель ответа"
+              },
+              "http_code": {
+                "type": "integer",
+                "example": 201,
+                "description": "Код ответа"
+              },
+              "result": {
+                "type": "object",
+                "description": "Результат запроса",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "Сообщение",
+                    "example": "Файл успешно загружен"
+                  }
+                }
+              },
+              "metadata": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "urlfull": {
+                    "type": "string"
+                  },
+                  "account_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "date": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1image~1upload/post/responses/200",
+    "value": {
+      "description": "Файл обновлён.",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "boolean",
+                "example": true,
+                "description": "Указатель ответа"
+              },
+              "http_code": {
+                "type": "integer",
+                "example": 200,
+                "description": "Код ответа"
+              },
+              "result": {
+                "type": "object",
+                "description": "Результат запроса",
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "Сообщение",
+                    "example": "Файл успешно обновлен"
+                  }
+                }
+              },
+              "metadata": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "urlfull": {
+                    "type": "string"
+                  },
+                  "account_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "date": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

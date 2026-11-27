@@ -1,0 +1,705 @@
+[
+  {
+    "name": "authenticate with nested access token",
+    "request": {
+      "operation": "authenticate",
+      "method": "POST",
+      "path": "/auth/access_token",
+      "body": {
+        "account_id": 12345,
+        "secret_key": "fixture-secret"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Trace-Id": "fixture-auth"
+      },
+      "body": "{\"status\":true,\"http_code\":200,\"result\":{\"access_token\":{\"token\":\"fixture-issued-token\",\"token_type\":\"Bearer\",\"expiration_time\":\"2030-01-02T03:04:05Z\"}}}"
+    },
+    "expected": {
+      "request": {
+        "method": "POST",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/auth/access_token",
+        "authorization": "",
+        "content_type_prefix": "multipart/form-data; boundary=smartlombard-",
+        "multipart_fields": {
+          "account_id": "12345",
+          "secret_key": "fixture-secret"
+        }
+      },
+      "outcome": "success",
+      "token": "fixture-issued-token",
+      "expiration_time": "2030-01-02T03:04:05Z",
+      "response_status": 200,
+      "response_header": {
+        "name": "X-Trace-Id",
+        "value": "fixture-auth"
+      }
+    }
+  },
+  {
+    "name": "authentication rejects an unsupported token type",
+    "request": {
+      "operation": "authenticate",
+      "method": "POST",
+      "path": "/auth/access_token",
+      "body": {
+        "account_id": 12345,
+        "secret_key": "fixture-secret"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Trace-Id": "fixture-auth"
+      },
+      "body": "{\"status\":true,\"http_code\":200,\"result\":{\"access_token\":{\"token\":\"fixture-invalid-token\",\"token_type\":\"Basic\"}}}"
+    },
+    "expected": {
+      "request": {
+        "method": "POST",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/auth/access_token",
+        "authorization": "",
+        "content_type_prefix": "multipart/form-data; boundary=smartlombard-",
+        "multipart_fields": {
+          "account_id": "12345",
+          "secret_key": "fixture-secret"
+        }
+      },
+      "outcome": "unexpected_response",
+      "exception_code": 200,
+      "response_status": 200,
+      "has_previous_exception": false,
+      "response_header": {
+        "name": "X-Trace-Id",
+        "value": "fixture-auth"
+      }
+    }
+  },
+  {
+    "name": "list success result metadata and response header",
+    "request": {
+      "method": "GET",
+      "path": "/items",
+      "query": {
+        "page": 2,
+        "filter": {
+          "active": true
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Trace-Id": "fixture-list"
+      },
+      "body": "{\"status\":true,\"http_code\":200,\"result\":[{\"id\":7,\"name\":\"Fixture item\"}],\"metadata\":{\"page\":2,\"total\":1}}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items?page=2&filter%5Bactive%5D=1",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "success",
+      "result": [
+        {
+          "id": 7,
+          "name": "Fixture item"
+        }
+      ],
+      "metadata": {
+        "page": 2,
+        "total": 1
+      },
+      "response_status": 200,
+      "response_header": {
+        "name": "X-Trace-Id",
+        "value": "fixture-list"
+      }
+    }
+  },
+  {
+    "name": "large identifier survives the HTTP round trip",
+    "request": {
+      "method": "GET",
+      "path": "/items",
+      "query": {
+        "id": "9007199254740993"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":200,\"result\":{\"id\":9007199254740993}}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items?id=9007199254740993",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "success",
+      "result_decimal_id": "9007199254740993",
+      "metadata": [],
+      "response_status": 200
+    }
+  },
+  {
+    "name": "large identifier in exponent form",
+    "request": {
+      "method": "GET",
+      "path": "/items",
+      "query": {
+        "id": "9007199254740993"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":200,\"result\":{\"id\":9.007199254740993e15}}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items?id=9007199254740993",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "success",
+      "result_decimal_id": "9007199254740993",
+      "metadata": [],
+      "response_status": 200
+    }
+  },
+  {
+    "name": "exponent-form identifier beyond signed 64-bit range",
+    "request": {
+      "method": "GET",
+      "path": "/items",
+      "query": {
+        "id": "9223372036854775809"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":200,\"result\":{\"id\":9.223372036854775809e18}}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items?id=9223372036854775809",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "success",
+      "result_decimal_id": "9223372036854775809",
+      "metadata": [],
+      "response_status": 200
+    }
+  },
+  {
+    "name": "array query uses indexed parameters",
+    "request": {
+      "method": "GET",
+      "path": "/pawn_goods",
+      "query": {
+        "status": [
+          1,
+          3
+        ]
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": "{\"status\":true,\"result\":[]}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/pawn_goods?status%5B0%5D=1&status%5B1%5D=3",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "success",
+      "result": [],
+      "metadata": [],
+      "response_status": 200
+    }
+  },
+  {
+    "name": "HTTP error",
+    "request": {
+      "method": "POST",
+      "path": "/items",
+      "body": {
+        "name": "Fixture item"
+      }
+    },
+    "response": {
+      "status": 503,
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Trace-Id": "fixture-http-error"
+      },
+      "body": "{\"status\":false,\"http_code\":503,\"message\":\"Unavailable\"}"
+    },
+    "expected": {
+      "request": {
+        "method": "POST",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items",
+        "authorization": "Bearer fixture-access-token",
+        "json_body": {
+          "name": "Fixture item"
+        }
+      },
+      "outcome": "api_error",
+      "exception_code": 503,
+      "response_status": 503,
+      "response_data": {
+        "status": false,
+        "http_code": 503,
+        "message": "Unavailable"
+      },
+      "response_header": {
+        "name": "X-Trace-Id",
+        "value": "fixture-http-error"
+      }
+    }
+  },
+  {
+    "name": "API status false on HTTP 200",
+    "request": {
+      "method": "GET",
+      "path": "/items/8"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":false,\"http_code\":200,\"message\":\"Rejected\"}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items/8",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "api_error",
+      "exception_code": 200,
+      "response_status": 200,
+      "response_data": {
+        "status": false,
+        "http_code": 200,
+        "message": "Rejected"
+      }
+    }
+  },
+  {
+    "name": "validation error status true with API code 412",
+    "request": {
+      "method": "PATCH",
+      "path": "/items/8",
+      "body": {
+        "name": ""
+      }
+    },
+    "response": {
+      "status": 412,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":412,\"errors\":{\"name\":[\"Required\"]}}"
+    },
+    "expected": {
+      "request": {
+        "method": "PATCH",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items/8",
+        "authorization": "Bearer fixture-access-token",
+        "json_body": {
+          "name": ""
+        }
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 412,
+      "response_data": {
+        "status": true,
+        "http_code": 412,
+        "errors": {
+          "name": [
+            "Required"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "empty no content response",
+    "request": {
+      "method": "DELETE",
+      "path": "/items/8"
+    },
+    "response": {
+      "status": 204,
+      "headers": {},
+      "body": ""
+    },
+    "expected": {
+      "request": {
+        "method": "DELETE",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items/8",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "success",
+      "result": null,
+      "metadata": [],
+      "response_data": [],
+      "response_status": 204
+    }
+  },
+  {
+    "name": "redirect is returned as an API error",
+    "request": {
+      "method": "GET",
+      "path": "/items"
+    },
+    "response": {
+      "status": 302,
+      "headers": {
+        "Location": "/other",
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":200}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "api_error",
+      "exception_code": 302,
+      "response_status": 302,
+      "response_data": {
+        "status": true,
+        "http_code": 200
+      }
+    }
+  },
+  {
+    "name": "empty HTTP 200 is not an API envelope",
+    "request": {
+      "method": "GET",
+      "path": "/items"
+    },
+    "response": {
+      "status": 200,
+      "headers": {},
+      "body": ""
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "unexpected_response",
+      "exception_code": 200,
+      "response_status": 200,
+      "has_previous_exception": true
+    }
+  },
+  {
+    "name": "malformed JSON response",
+    "request": {
+      "method": "GET",
+      "path": "/broken"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "X-Trace-Id": "fixture-malformed"
+      },
+      "body": "{not-json"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/broken",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "unexpected_response",
+      "exception_code": 200,
+      "response_status": 200,
+      "response_header": {
+        "name": "X-Trace-Id",
+        "value": "fixture-malformed"
+      },
+      "has_previous_exception": true
+    }
+  },
+  {
+    "name": "validation error in successful HTTP response",
+    "request": {
+      "method": "PATCH",
+      "path": "/items/8",
+      "body": {
+        "name": ""
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":412,\"errors\":{\"name\":[\"Required\"]}}"
+    },
+    "expected": {
+      "request": {
+        "method": "PATCH",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items/8",
+        "authorization": "Bearer fixture-access-token",
+        "json_body": {
+          "name": ""
+        }
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 200,
+      "response_data": {
+        "status": true,
+        "http_code": 412,
+        "errors": {
+          "name": [
+            "Required"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "validation error with decimal API code in HTTP 200",
+    "request": {
+      "method": "PATCH",
+      "path": "/items/8",
+      "body": {
+        "name": ""
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":412.0,\"errors\":{\"name\":[\"Required\"]}}"
+    },
+    "expected": {
+      "request": {
+        "method": "PATCH",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items/8",
+        "authorization": "Bearer fixture-access-token",
+        "json_body": {
+          "name": ""
+        }
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 200,
+      "response_data": {
+        "status": true,
+        "http_code": 412.0,
+        "errors": {
+          "name": [
+            "Required"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "validation error with exponent API code in HTTP 200",
+    "request": {
+      "method": "PATCH",
+      "path": "/items/8",
+      "body": {
+        "name": ""
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":true,\"http_code\":4.12e2,\"errors\":{\"name\":[\"Required\"]}}"
+    },
+    "expected": {
+      "request": {
+        "method": "PATCH",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/items/8",
+        "authorization": "Bearer fixture-access-token",
+        "json_body": {
+          "name": ""
+        }
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 200,
+      "response_data": {
+        "status": true,
+        "http_code": 412.0,
+        "errors": {
+          "name": [
+            "Required"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "JSON array is not an API envelope",
+    "request": {
+      "method": "GET",
+      "path": "/broken"
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "X-Trace-Id": "fixture-malformed"
+      },
+      "body": "[]"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/broken",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "unexpected_response",
+      "exception_code": 200,
+      "response_status": 200,
+      "response_header": {
+        "name": "X-Trace-Id",
+        "value": "fixture-malformed"
+      },
+      "has_previous_exception": true
+    }
+  },
+  {
+    "name": "Exchange validation preserves the field list",
+    "request": {
+      "method": "GET",
+      "path": "/pawn_tickets",
+      "query": {
+        "open_date_begin": "not-a-date"
+      }
+    },
+    "response": {
+      "status": 412,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":false,\"http_code\":412,\"error\":[{\"field\":\"open_date_begin\",\"message\":\"Введите корректную дату\"}]}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/pawn_tickets?open_date_begin=not-a-date",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 412,
+      "response_data": {
+        "status": false,
+        "http_code": 412,
+        "error": [
+          {
+            "field": "open_date_begin",
+            "message": "Введите корректную дату"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Exchange validation preserves a single field object",
+    "request": {
+      "method": "GET",
+      "path": "/operations",
+      "query": {
+        "updated_at_begin": "not-a-date"
+      }
+    },
+    "response": {
+      "status": 412,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":false,\"http_code\":412,\"error\":{\"field\":\"updated_at_begin\",\"message\":\"Ожидается дата в формате дд.мм.гггг чч:мм:сс (UTC)\"}}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/operations?updated_at_begin=not-a-date",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 412,
+      "response_data": {
+        "status": false,
+        "http_code": 412,
+        "error": {
+          "field": "updated_at_begin",
+          "message": "Ожидается дата в формате дд.мм.гггг чч:мм:сс (UTC)"
+        }
+      }
+    }
+  },
+  {
+    "name": "Exchange validation preserves a general message",
+    "request": {
+      "method": "GET",
+      "path": "/pawn_tickets",
+      "query": {
+        "offset": 0,
+        "page": 1
+      }
+    },
+    "response": {
+      "status": 412,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": "{\"status\":false,\"http_code\":412,\"error\":{\"message\":\"Ошибки валидации. Параметры «offset» и «page» работаю только по отдельности, вместе их отправлять нельзя\"}}"
+    },
+    "expected": {
+      "request": {
+        "method": "GET",
+        "uri": "https://online.smartlombard.ru/api/exchange/v1/pawn_tickets?offset=0&page=1",
+        "authorization": "Bearer fixture-access-token"
+      },
+      "outcome": "api_error",
+      "exception_code": 412,
+      "response_status": 412,
+      "response_data": {
+        "status": false,
+        "http_code": 412,
+        "error": {
+          "message": "Ошибки валидации. Параметры «offset» и «page» работаю только по отдельности, вместе их отправлять нельзя"
+        }
+      }
+    }
+  }
+]

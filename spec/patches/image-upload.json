@@ -1,0 +1,24 @@
+[
+  {
+    "op": "remove",
+    "path": "/paths/~1image~1upload/post/parameters/2"
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1image~1upload/post/requestBody",
+    "value": {
+      "required": true,
+      "content": {
+        "multipart/form-data": {
+          "schema": {
+            "type": "object",
+            "required": ["file"],
+            "properties": {
+              "file": {"type": "string", "format": "binary"}
+            }
+          }
+        }
+      }
+    }
+  }
+]

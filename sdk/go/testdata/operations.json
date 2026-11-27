@@ -1,0 +1,768 @@
+[
+  {
+    "method": "POST",
+    "path": "/auth/access_token",
+    "category": "auth",
+    "action": "authenticate",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": false,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_tickets",
+    "category": "pawn_tickets",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_tickets/{pawn_ticket_id}",
+    "category": "pawn_tickets",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_tickets/{pawn_ticket_id}/pawn_goods",
+    "category": "pawn_tickets",
+    "action": "goods",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/operations",
+    "category": "operations",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/operations/{operation_id}",
+    "category": "operations",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/elementary_operations",
+    "category": "elementary_operations",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/elementary_operations/{operation_id}",
+    "category": "elementary_operations",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_goods",
+    "category": "pawn_goods",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_goods/{pawn_good_id}",
+    "category": "pawn_goods",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons",
+    "category": "natural_persons",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "POST",
+    "path": "/clients/natural_persons",
+    "category": "natural_persons",
+    "action": "create",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_natural_person_id}",
+    "category": "natural_persons",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "PUT",
+    "path": "/clients/natural_persons/{client_id}",
+    "category": "natural_persons",
+    "action": "update",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_id}/contracts",
+    "category": "natural_persons",
+    "action": "contracts",
+    "server": "https://goods.api.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/clients/legal_persons",
+    "category": "legal_persons",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "POST",
+    "path": "/clients/legal_persons",
+    "category": "legal_persons",
+    "action": "create",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/legal_persons/{client_legal_person_id}",
+    "category": "legal_persons",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "PUT",
+    "path": "/clients/legal_persons/{client_legal_id}",
+    "category": "legal_persons",
+    "action": "update",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/legal_persons/{client_id}/contracts",
+    "category": "legal_persons",
+    "action": "contracts",
+    "server": "https://goods.api.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/entities",
+    "category": "entities",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/entities/{entity_id}",
+    "category": "entities",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/workplaces",
+    "category": "workplaces",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/workplaces/{workplace_id}",
+    "category": "workplaces",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_id}/documents",
+    "category": "client_documents",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "POST",
+    "path": "/clients/natural_persons/{client_id}/documents",
+    "category": "client_documents",
+    "action": "create",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_id}/documents/{document_id}",
+    "category": "client_documents",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "PUT",
+    "path": "/clients/natural_persons/documents/{document_id}",
+    "category": "client_documents",
+    "action": "update",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_id}/bank_cards",
+    "category": "bank_cards",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "POST",
+    "path": "/clients/natural_persons/{client_id}/bank_cards",
+    "category": "bank_cards",
+    "action": "create",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_id}/bank_cards/{bank_card_id}",
+    "category": "bank_cards",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "PUT",
+    "path": "/clients/natural_persons/bank_card/{bank_card_id}",
+    "category": "bank_cards",
+    "action": "update",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "GET",
+    "path": "/clients/natural_persons/{client_id}/bonuses_history",
+    "category": "natural_persons",
+    "action": "bonuses_history",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/tariffs",
+    "category": "tariffs",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/accounts",
+    "category": "accounts",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": false,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{account_id}",
+    "category": "accounts",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": false,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/categories",
+    "category": "categories",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/subcategories/{category_id}",
+    "category": "categories",
+    "action": "subcategories",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/junior_subcategories/{category_id}/{subcategory_id}",
+    "category": "categories",
+    "action": "junior_subcategories",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/storage_places",
+    "category": "storages",
+    "action": "list",
+    "query_argument": "workplace_id",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/metals",
+    "category": "metals",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/metals/{metal_id}/metals_standarts",
+    "category": "metals",
+    "action": "standards",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_goods/jewelry_gems",
+    "category": "gems",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": false,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/pawn_goods/{pawn_good_id}/jewelry_gems",
+    "category": "gems",
+    "action": "get",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": false,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/ad_channels",
+    "category": "ad_channels",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/document_types",
+    "category": "document_types",
+    "action": "list",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/operations",
+    "category": "operations",
+    "action": "create_pawn",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}",
+    "category": "operations",
+    "action": "update_pawn",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/prolongations",
+    "category": "operations",
+    "action": "create_prolongation",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/prolongations",
+    "category": "operations",
+    "action": "update_prolongation",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/repledges",
+    "category": "operations",
+    "action": "create_repledge",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/repledges",
+    "category": "operations",
+    "action": "update_repledge",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/additionals",
+    "category": "operations",
+    "action": "create_additional",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/additionals",
+    "category": "operations",
+    "action": "update_additional",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/partial_buyout",
+    "category": "operations",
+    "action": "create_partial_buyout",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/partial_buyout",
+    "category": "operations",
+    "action": "update_partial_buyout",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/partial_buyout_pawn_good",
+    "category": "operations",
+    "action": "create_partial_buyout_pawn_good",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/partial_buyout_pawn_good",
+    "category": "operations",
+    "action": "update_partial_buyout_pawn_good",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/buyouts",
+    "category": "operations",
+    "action": "create_buyout",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/buyouts",
+    "category": "operations",
+    "action": "update_buyout",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/send_realization",
+    "category": "operations",
+    "action": "create_send_realization",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/send_realization",
+    "category": "operations",
+    "action": "update_send_realization",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/operations/sell_realization",
+    "category": "operations",
+    "action": "create_sell_realization",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/sell_realization",
+    "category": "operations",
+    "action": "update_sell_realization",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/pawn_tickets/{pawn_ticket_id}/pawn_goods/{pawn_good_id}/operations/withdraw",
+    "category": "operations",
+    "action": "create_withdraw",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PUT",
+    "path": "/pawn_tickets/operations/{operation_id}/withdraw",
+    "category": "operations",
+    "action": "update_withdraw",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}",
+    "category": "pawn_goods",
+    "action": "update",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/jewelry",
+    "category": "pawn_goods",
+    "action": "update_jewelry",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/vehicle",
+    "category": "pawn_goods",
+    "action": "update_vehicle",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/phone",
+    "category": "pawn_goods",
+    "action": "update_phone",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/tablet_ebook",
+    "category": "pawn_goods",
+    "action": "update_tablet_ebook",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/tv_video",
+    "category": "pawn_goods",
+    "action": "update_tv_video",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/watch",
+    "category": "pawn_goods",
+    "action": "update_watch",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/photo_equip",
+    "category": "pawn_goods",
+    "action": "update_photo_equip",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/pc_component",
+    "category": "pawn_goods",
+    "action": "update_pc_component",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/laptop_netbook",
+    "category": "pawn_goods",
+    "action": "update_laptop_netbook",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/home_appliance",
+    "category": "pawn_goods",
+    "action": "update_home_appliance",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/tool",
+    "category": "pawn_goods",
+    "action": "update_tool",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/clothes",
+    "category": "pawn_goods",
+    "action": "update_clothes",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "PATCH",
+    "path": "/pawn_tickets/pawn_goods/{pawn_good_id}/kids_clothes",
+    "category": "pawn_goods",
+    "action": "update_kids_clothes",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/cash/open",
+    "category": "cash",
+    "action": "open",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/cash/close",
+    "category": "cash",
+    "action": "close",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": true
+  },
+  {
+    "method": "POST",
+    "path": "/image/upload",
+    "category": "images",
+    "action": "upload",
+    "server": "https://online.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "GET",
+    "path": "/goods",
+    "category": "goods",
+    "action": "list",
+    "server": "https://goods.api.smartlombard.ru/api/exchange/v1",
+    "authenticated": true,
+    "has_body": false
+  },
+  {
+    "method": "POST",
+    "path": "/status",
+    "category": "integration",
+    "action": "status",
+    "server": "https://online.smartlombard.ru",
+    "authenticated": false,
+    "has_body": false
+  }
+]

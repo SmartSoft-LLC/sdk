@@ -1,0 +1,1 @@
+"""Categorized SmartLombard API resources."""

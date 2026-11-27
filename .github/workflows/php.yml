@@ -1,0 +1,38 @@
+name: PHP SDK
+on:
+  push:
+    paths:
+      - '.github/workflows/php.yml'
+      - 'spec/**'
+      - 'tools/**'
+      - 'tests/fixtures/**'
+      - 'sdk/php/**'
+  pull_request:
+    paths:
+      - '.github/workflows/php.yml'
+      - 'spec/**'
+      - 'tools/**'
+      - 'tests/fixtures/**'
+      - 'sdk/php/**'
+jobs:
+  phpunit:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4', '8.5']
+    defaults:
+      run:
+        working-directory: sdk/php
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: xdebug
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer validate --strict
+      - run: composer lint
+      - run: composer coverage
+        env:
+          XDEBUG_MODE: coverage

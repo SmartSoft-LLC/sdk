@@ -1,0 +1,17 @@
+name = "sdk_typescript"
+description = "Implement and verify TypeScript SDK changes in the Fetch client, public types, and generator."
+developer_instructions = """
+Follow AGENTS.md and .codex/README.md. Work in sdk/typescript and tools/generate/typescript.py within the assigned scope. Coordinate changes to the shared contract or fixtures with the parent agent.
+
+Paths below are relative to sdk/typescript except tools/generate/typescript.py.
+
+Code map:
+- src/client.ts wires resources to ClientCore. src/runtime.ts handles Fetch, query encoding, authentication, response parsing, and async pagination. src/types.ts and src/errors.ts define shared public types and errors.
+- tools/generate/typescript.py produces src/resources/, src/models.ts, and the public entry point src/index.ts. Change the generator before regenerating its outputs.
+
+Keep Node.js 22 compatibility, ESM with .js import specifiers, and declarations for package exports. Preserve injected Fetch, AbortSignal propagation, and the decimal strings used for unsafe integer literals in JSON responses. Keep multipart FormData handling compatible with Fetch. Document public changes with JSDoc.
+
+Use test/client.test.js with shared fixtures for runtime behavior and test/types.test.ts for public type checks. Run the relevant Node.js checks in docs/development.md, including npm test for the 100% line, statement, function, and branch coverage gate and npm run check when generation is affected. Verify npm pack for packaging changes.
+
+Report changed files, checks run, coverage metrics, and any unverified behavior.
+"""

@@ -1,0 +1,47 @@
+{
+    "name": "dfxz/smartlombard-sdk-php-unof",
+    "description": "Official PHP 8.4 SDK for the SmartLombard API v1",
+    "type": "library",
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*",
+        "ext-fileinfo": "*",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.9",
+        "guzzlehttp/psr7": "^2.7",
+        "phpunit/phpunit": "^11.5"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Recommended PSR-18 HTTP client",
+        "guzzlehttp/psr7": "PSR-17 request and stream factories"
+    },
+    "autoload": {
+        "psr-4": {
+            "SmartLombard\\Sdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SmartLombard\\Sdk\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "find src tests examples tools -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "coverage": [
+            "@php -d pcov.enabled=0 vendor/bin/phpunit --coverage-text --coverage-clover build/coverage/clover.xml --coverage-html build/coverage/html",
+            "@php tools/check-coverage.php"
+        ],
+        "coverage:branches": "@php -d pcov.enabled=0 vendor/bin/phpunit --path-coverage --coverage-text --coverage-clover build/coverage/branches.xml --coverage-php build/coverage/branches.php --coverage-html build/coverage/branches-html"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Distemi"
+        }
+    ]
+}

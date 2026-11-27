@@ -1,0 +1,128 @@
+[
+  {
+    "op": "add",
+    "path": "/components/schemas/ExchangeValidationIssue",
+    "value": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "example": "updated_at_begin"
+        },
+        "message": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/ExchangeValidationError",
+    "value": {
+      "type": "object",
+      "required": [
+        "status",
+        "http_code",
+        "error"
+      ],
+      "properties": {
+        "status": {
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        },
+        "http_code": {
+          "type": "integer",
+          "enum": [
+            412
+          ]
+        },
+        "error": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/ExchangeValidationIssue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ExchangeValidationIssue"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/GoodsValidationError",
+    "value": {
+      "type": "object",
+      "required": [
+        "status",
+        "http_code",
+        "error"
+      ],
+      "properties": {
+        "status": {
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        },
+        "http_code": {
+          "type": "integer",
+          "enum": [
+            412
+          ]
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "message"
+          ],
+          "properties": {
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/responses/ErrorValidationFailed/content/application~1json/schema",
+    "value": {
+      "$ref": "#/components/schemas/ExchangeValidationError"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/responses/ErrorValidationFailed_edit/content/application~1json/schema",
+    "value": {
+      "$ref": "#/components/schemas/ExchangeValidationError"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/responses/ErrorValidationFailed_goods/content/application~1json/schema",
+    "value": {
+      "$ref": "#/components/schemas/GoodsValidationError"
+    }
+  }
+]

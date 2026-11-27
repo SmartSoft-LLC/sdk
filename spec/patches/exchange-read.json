@@ -1,0 +1,471 @@
+[
+  {
+    "op": "move",
+    "from": "/paths/~1subcategory~1{category_id}",
+    "path": "/paths/~1subcategories~1{category_id}"
+  },
+  {
+    "op": "move",
+    "from": "/paths/~1storage_places~1{workplace_id}",
+    "path": "/paths/~1storage_places"
+  },
+  {
+    "op": "replace",
+    "path": "/components/parameters/WorkplaceId/in",
+    "value": "query"
+  },
+  {
+    "op": "move",
+    "from": "/paths/~1storage_places/get/responses/200/content/application~1json/schema/properties/result/properties/storages",
+    "path": "/paths/~1storage_places/get/responses/200/content/application~1json/schema/properties/result/properties/storage_places"
+  },
+  {
+    "op": "move",
+    "from": "/paths/~1clients~1legal_persons/get/responses/200/content/application~1json/schema/properties/result/properties/client_legal_persons",
+    "path": "/paths/~1clients~1legal_persons/get/responses/200/content/application~1json/schema/properties/result/properties/clients_legal_persons"
+  },
+  {
+    "op": "move",
+    "from": "/components/schemas/Operation/properties/elementary_operations",
+    "path": "/components/schemas/Operation/properties/elementary_operation"
+  },
+  {
+    "op": "move",
+    "from": "/components/schemas/Operation/properties/elementary_operation/properties/opening_operation/properties/pawn_tiket_id",
+    "path": "/components/schemas/Operation/properties/elementary_operation/properties/opening_operation/properties/pawn_ticket_id"
+  },
+  {
+    "op": "move",
+    "from": "/components/schemas/Operation/properties/elementary_operation/properties/closing_operation/properties/pawn_tiket_id",
+    "path": "/components/schemas/Operation/properties/elementary_operation/properties/closing_operation/properties/pawn_ticket_id"
+  },
+  {
+    "op": "test",
+    "path": "/paths/~1operations/get/parameters/5/name",
+    "value": "type_operation"
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1operations/get/parameters/5/schema/$ref",
+    "value": "#/components/schemas/Operation/properties/elementary_operation/properties/opening_operation/properties/type_operation"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Operation/properties/time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время операции (чч:мм:сс) по московскому времени"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/ElementaryOperation/properties/time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время операции (чч:мм:сс) по московскому времени"
+    }
+  },
+  {
+    "op": "test",
+    "path": "/paths/~1operations/get/parameters/8/name",
+    "value": "date_begin"
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1operations/get/parameters/8/description",
+    "value": "Начало периода дат проведения операции.\nГраница сравнивается с полем даты операции в UTC.\n"
+  },
+  {
+    "op": "test",
+    "path": "/paths/~1operations/get/parameters/9/name",
+    "value": "date_end"
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1operations/get/parameters/9/description",
+    "value": "Конец периода дат проведения операции.\nГраница сравнивается с полем даты операции в UTC.\n"
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1operations/get/parameters/-",
+    "value": {
+      "name": "time_begin",
+      "description": "Начало периода времени проведения операции, чч:мм:сс (или чч:мм).\nПрименяется только вместе с date_begin, иначе ошибка 412.\nБез времени период считается с 00:00:00. Формат чч:мм дополняется :00.\nФильтр времени доступен в версиях API с поддержкой time_begin и time_end; граница сравнивается с датой операции в UTC.\n",
+      "in": "query",
+      "x-include-in-example": true,
+      "schema": {
+        "type": "string",
+        "example": "10:20:00"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1operations/get/parameters/-",
+    "value": {
+      "name": "time_end",
+      "description": "Конец периода времени проведения операции, чч:мм:сс (или чч:мм).\nПрименяется только вместе с date_end, иначе ошибка 412.\nБез времени период считается до 23:59:59. Формат чч:мм дополняется :59.\nФильтр времени доступен в версиях API с поддержкой time_begin и time_end; граница сравнивается с датой операции в UTC.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "test",
+    "path": "/paths/~1elementary_operations/get/parameters/7/name",
+    "value": "date_begin"
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1elementary_operations/get/parameters/7/description",
+    "value": "Начало периода дат проведения операции.\nГраница сравнивается с полем даты операции в UTC.\n"
+  },
+  {
+    "op": "test",
+    "path": "/paths/~1elementary_operations/get/parameters/8/name",
+    "value": "date_end"
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1elementary_operations/get/parameters/8/description",
+    "value": "Конец периода дат проведения операции.\nГраница сравнивается с полем даты операции в UTC.\n"
+  },
+  {
+    "op": "test",
+    "path": "/paths/~1elementary_operations/get/parameters/3/name",
+    "value": "type_operation"
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1elementary_operations/get/parameters/3/description",
+    "value": "Один тип операции. Передача нескольких значений через запятую не поддерживается. Варианты:\n  * pledge - залог\n  * prolongation - продление\n  * prolongation_online - онлайн-продление\n  * sale_pledge - вывод из залога\n  * buyout - выкуп\n  * withdraw - изъятие имущества\n"
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1elementary_operations/get/parameters/-",
+    "value": {
+      "name": "time_begin",
+      "description": "Начало периода времени проведения операции, чч:мм:сс (или чч:мм).\nПрименяется только вместе с date_begin, иначе ошибка 412.\nБез времени период считается с 00:00:00. Формат чч:мм дополняется :00.\nФильтр времени доступен в версиях API с поддержкой time_begin и time_end; граница сравнивается с датой операции в UTC.\n",
+      "in": "query",
+      "x-include-in-example": true,
+      "schema": {
+        "type": "string",
+        "example": "10:20:00"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1elementary_operations/get/parameters/-",
+    "value": {
+      "name": "time_end",
+      "description": "Конец периода времени проведения операции, чч:мм:сс (или чч:мм).\nПрименяется только вместе с date_end, иначе ошибка 412.\nБез времени период считается до 23:59:59. Формат чч:мм дополняется :59.\nФильтр времени доступен в версиях API с поддержкой time_begin и time_end; граница сравнивается с датой операции в UTC.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/parameters/pageParam/description",
+    "value": "Текущая страница. При пустой выборке запрос page=1 может вернуть HTTP 412 с максимальным количеством страниц 0."
+  },
+  {
+    "op": "add",
+    "path": "/components/parameters/updatedAtBegin",
+    "value": {
+      "name": "updated_at_begin",
+      "in": "query",
+      "required": false,
+      "description": "Дата последнего изменения от (включительно), дд.мм.гггг чч:мм:сс, по московскому времени.",
+      "x-include-in-example": true,
+      "schema": {
+        "type": "string",
+        "example": "01.11.2026 00:00:00"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1operations/get/parameters/-",
+    "value": {
+      "$ref": "#/components/parameters/updatedAtBegin"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "$ref": "#/components/parameters/updatedAtBegin"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/parameters/updatedAtEnd",
+    "value": {
+      "name": "updated_at_end",
+      "in": "query",
+      "required": false,
+      "description": "Дата последнего изменения до (включительно), дд.мм.гггг чч:мм:сс, по московскому времени.",
+      "x-include-in-example": true,
+      "schema": {
+        "type": "string",
+        "example": "01.11.2026 23:59:59"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1operations/get/parameters/-",
+    "value": {
+      "$ref": "#/components/parameters/updatedAtEnd"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "$ref": "#/components/parameters/updatedAtEnd"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "name": "open_time_begin",
+      "description": "Начало периода времени открытия залоговых билетов, чч:мм:сс (или чч:мм).\nПрименяется только вместе с open_date_begin, иначе ошибка 412.\nБез времени период считается с 00:00:00. Формат чч:мм дополняется :00.\nВремя по московскому времени.\n",
+      "in": "query",
+      "x-include-in-example": true,
+      "schema": {
+        "type": "string",
+        "example": "10:20:00"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "name": "open_time_end",
+      "description": "Конец периода времени открытия залоговых билетов, чч:мм:сс (или чч:мм).\nПрименяется только вместе с open_date_end, иначе ошибка 412.\nБез времени период считается до 23:59:59. Формат чч:мм дополняется :59.\nВремя по московскому времени.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "name": "close_time_begin",
+      "description": "Начало периода времени закрытия залоговых билетов, чч:мм:сс (или чч:мм).\nПрименяется только вместе с close_date_begin, иначе ошибка 412.\nБез времени период считается с 00:00:00. Формат чч:мм дополняется :00.\nВремя по московскому времени.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "name": "close_time_end",
+      "description": "Конец периода времени закрытия залоговых билетов, чч:мм:сс (или чч:мм).\nПрименяется только вместе с close_date_end, иначе ошибка 412.\nБез времени период считается до 23:59:59. Формат чч:мм дополняется :59.\nВремя по московскому времени.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "name": "end_time_begin",
+      "description": "Начало периода времени предполагаемого закрытия залоговых билетов, чч:мм:сс (или чч:мм).\nПрименяется только вместе с end_date_begin, иначе ошибка 412.\nБез времени период считается с 00:00:00. Формат чч:мм дополняется :00.\nВремя по московскому времени.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/paths/~1pawn_tickets/get/parameters/-",
+    "value": {
+      "name": "end_time_end",
+      "description": "Конец периода времени предполагаемого закрытия залоговых билетов, чч:мм:сс (или чч:мм).\nПрименяется только вместе с end_date_end, иначе ошибка 412.\nБез времени период считается до 23:59:59. Формат чч:мм дополняется :59.\nВремя по московскому времени.\n",
+      "in": "query",
+      "schema": {
+        "type": "string",
+        "example": "14:51:36"
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/open_date",
+    "value": {
+      "type": "string",
+      "example": "15.08.2022, 14:51",
+      "description": "Дата открытия залогового билета, дд.мм.гггг, чч:мм"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/open_time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время открытия залогового билета (чч:мм:сс) по московскому времени"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/close_date",
+    "value": {
+      "type": "string",
+      "example": "15.08.2022, 14:51",
+      "description": "Фактическая дата закрытия, дд.мм.гггг, чч:мм. Возвращается только если ЗБ закрыт."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/close_time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время фактического закрытия (чч:мм:сс) по московскому времени. Возвращается только если ЗБ закрыт."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/end_date",
+    "value": {
+      "type": "string",
+      "example": "15.08.2022, 14:51",
+      "description": "Срок окончания по ЗБ без учета продлений, дд.мм.гггг, чч:мм"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/end_time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время окончания срока по ЗБ (чч:мм:сс) по московскому времени"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/grace_period_end_date",
+    "value": {
+      "type": "string",
+      "example": "22.08.2022, 14:51",
+      "description": "Дата окончания льготного срока, дд.мм.гггг, чч:мм"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/grace_period_end_time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время окончания льготного срока (чч:мм:сс) по московскому времени"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/date",
+    "value": {
+      "type": "string",
+      "example": "18.09.2022, 14:51",
+      "description": "Дата операции, дд.мм.гггг, чч:мм"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/date",
+    "value": {
+      "type": "string",
+      "example": "18.09.2022, 14:51",
+      "description": "Дата операции, дд.мм.гггг, чч:мм"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1entities/get/responses/200/content/application~1json/schema",
+    "value": {
+      "type": "object",
+      "description": "Объект данных ответа",
+      "properties": {
+        "status": {
+          "type": "boolean",
+          "example": true,
+          "description": "Указатель ответа"
+        },
+        "http_code": {
+          "type": "integer",
+          "example": 200,
+          "description": "Код ответа"
+        },
+        "result": {
+          "type": "object",
+          "description": "Результат запроса",
+          "properties": {
+            "entities": {
+              "type": "array",
+              "description": "Массиив объектов юр. лиц реквизитов",
+              "items": {
+                "$ref": "#/components/schemas/Entity"
+              }
+            }
+          }
+        },
+        "metadata": {
+          "$ref": "#/components/schemas/Metadata"
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1operations~1{operation_id}/get/responses/200/content/application~1json/schema/properties/result",
+    "value": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "$ref": "#/components/schemas/Operation"
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/paths/~1elementary_operations~1{operation_id}/get/responses/200/content/application~1json/schema/properties/result",
+    "value": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "$ref": "#/components/schemas/ElementaryOperation"
+        }
+      }
+    }
+  },
+  {
+    "op": "move",
+    "from": "/paths/~1metals/get/responses/200/content/application~1json/schema/properties/result/properties/precious_metals",
+    "path": "/paths/~1metals/get/responses/200/content/application~1json/schema/properties/result/properties/metals"
+  }
+]

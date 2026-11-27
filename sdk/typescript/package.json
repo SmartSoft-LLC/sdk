@@ -1,0 +1,37 @@
+{
+  "name": "@distemi/smartlombard-sdk",
+  "version": "0.1.0",
+  "description": "Official Node.js SDK for SmartLombard API v1",
+  "type": "module",
+  "license": "MIT",
+  "author": "Distemi",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "npm run build && python3 ../../tools/generate/typescript.py --check",
+    "test": "npm run build && npm run test:types && npm run test:coverage",
+    "test:types": "node tools/check-types.mjs && tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --lib ES2022,DOM test/types.test.ts",
+    "prepack": "npm run build",
+    "test:coverage": "c8 --all --src dist --include=\"**/*.{ts,js}\" --exclude=\"src/types.ts\" --exclude=\"test/**\" --exclude-after-remap --check-coverage --lines 100 --statements 100 --functions 100 --branches 100 --reporter=text node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "c8": "^9.1.0",
+    "typescript": "^5.8.3"
+  }
+}

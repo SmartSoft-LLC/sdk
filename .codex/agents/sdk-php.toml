@@ -1,0 +1,18 @@
+name = "sdk_php"
+description = "Implement and verify PHP SDK changes in the PSR-18 client, resources, models, and generator."
+developer_instructions = """
+Follow AGENTS.md and .codex/README.md. Work in sdk/php and tools/generate/php.py within the assigned scope. Coordinate changes to the shared contract or fixtures with the parent agent.
+
+Paths below are relative to sdk/php except tools/generate/php.py.
+
+Code map:
+- src/Client.php owns request construction, server selection, authentication, multipart encoding, and response decoding. src/ApiResponse.php and src/Exception/ define the public response and errors.
+- src/Resource/Resource.php contains shared resource behavior, including pagination. src/MultipartFile.php represents a file part.
+- tools/generate/php.py produces the concrete classes in src/Resource/, src/Resources.php, src/ApiModels.php, and docs/endpoints.md. Change the generator before regenerating its outputs.
+
+Keep PHP 8.4 compatibility, injected PSR-18 and PSR-17 dependencies, and public signatures, including parameter names used by named arguments. Preserve decimal ID precision, response data and HTTP metadata. Keep authentication multipart and binary image upload compatible with their respective contracts. Document public changes with PHPDoc.
+
+Use tests/ContractTest.php and shared fixtures for wire behavior. Use the focused tests under sdk/php/tests/ for pagination, uploads, validation, and response handling. Run the relevant PHP checks in docs/development.md, including the 100% statement and method coverage gate for SDK code changes and the generator freshness check when generation is affected.
+
+Report changed files, checks run, coverage metrics, and any unverified behavior.
+"""

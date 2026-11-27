@@ -1,0 +1,1667 @@
+[
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/loan_amount",
+    "value": {
+      "type": "string",
+      "example": "1600.40",
+      "description": "Сумма займа",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/paid_percents",
+    "value": {
+      "type": "string",
+      "example": "800.77",
+      "description": "Сумма уплаченных процентов (как у нас в каталоге)",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/accrued_percent",
+    "value": {
+      "type": "string",
+      "example": "810.77",
+      "description": "Сумма начисленных процентов (как у нас в каталоге)",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/sum",
+    "value": {
+      "type": "string",
+      "example": "1706.36",
+      "description": "Сумма",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/sum",
+    "value": {
+      "type": "string",
+      "example": "1706.36",
+      "description": "Сумма",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/percent",
+    "value": {
+      "type": "string",
+      "example": "450.56",
+      "description": "Процеты",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/paid_debt_sum",
+    "value": {
+      "type": "string",
+      "example": "150.90",
+      "description": "Основной долг",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/loss",
+    "value": {
+      "type": "string",
+      "example": "150.90",
+      "description": "Убыток",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/overprofit",
+    "value": {
+      "type": "string",
+      "example": "120.08",
+      "description": "Получено сверх обязательств",
+      "format": "decimal"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/pawn_ticket_debt/properties/percents_to_pay",
+    "value": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "decimal"
+        },
+        {
+          "type": "integer",
+          "enum": [
+            0
+          ]
+        }
+      ],
+      "example": "7500.52",
+      "description": "Задолженность по процентам"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/pawn_ticket_debt/properties/commission_sum",
+    "value": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "decimal"
+        },
+        {
+          "type": "integer",
+          "enum": [
+            0
+          ]
+        }
+      ],
+      "example": "500.17",
+      "description": "Комиссия банка"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/pawn_ticket_debt/properties/sum_debt",
+    "value": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "decimal"
+        },
+        {
+          "type": "integer",
+          "enum": [
+            0
+          ]
+        }
+      ],
+      "example": "4500.95",
+      "description": "Общая задолженность по залоговому билету"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Workplace/properties/timezone",
+    "value": {
+      "type": "string",
+      "example": "Europe/Samara",
+      "description": "Таймзона филиала. По умолчанию Europe/Moscow."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Workplace/properties/timezone_utc",
+    "value": {
+      "type": "string",
+      "example": "+04:00",
+      "description": "Смещение таймзоны филиала от UTC."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Document/properties/expiration_date",
+    "value": {
+      "type": "string",
+      "example": "11.09.2035",
+      "description": "Дата окончания действия документа, дд.мм.гггг. Пустая строка, если дата не задана."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Document_edit/properties/expiration_date",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "example": "11.09.2035",
+      "description": "Дата окончания действия паспорта гражданина Казахстана, дд.мм.гггг. Пустая строка или null сбрасывает дату."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/status_date",
+    "value": {
+      "type": "string",
+      "example": "18.09.2022",
+      "description": "Дата изменения статуса товара по UTC, дд.мм.гггг.",
+      "nullable": true
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Good/properties/status_time",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "example": "14:51:36",
+      "description": "Время изменения статуса товара по UTC, чч:мм:сс."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/open_date",
+    "value": {
+      "type": "string",
+      "description": "Дата заключения договора или вывода из залога по UTC, дд.мм.гггг.",
+      "nullable": true
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Contract/properties/open_time",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "example": "14:51:36",
+      "description": "Время заключения договора или вывода из залога по UTC, чч:мм:сс."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/UTC",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "example": "+04:00",
+      "description": "Смещение часового пояса филиала от UTC."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/UTC",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "example": "+04:00",
+      "description": "Смещение часового пояса филиала от UTC."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/UTC",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "example": "+04:00",
+      "description": "Смещение часового пояса филиала от UTC."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/updated_at",
+    "value": {
+      "type": "string",
+      "example": "27.11.2026 12:34:56",
+      "description": "Дата обновления по UTC в формате дд.мм.гггг чч:мм:сс. Если запись не обновлялась, дата создания."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Operation/properties/updated_at",
+    "value": {
+      "type": "string",
+      "example": "27.11.2026 12:34:56",
+      "description": "Дата обновления по UTC в формате дд.мм.гггг чч:мм:сс. Если запись не обновлялась, дата создания."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/close_date/nullable",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/close_time/nullable",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/grace_period_end_date/nullable",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnTicket/properties/grace_period_end_time/nullable",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Operation/properties/elementary_operation/nullable",
+    "value": true
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/workplace_id",
+    "value": {
+      "type": "integer",
+      "example": 890,
+      "description": "ID филиала",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/tariff_id",
+    "value": {
+      "type": "integer",
+      "example": 589,
+      "description": "ID тарифа (сквозной ID)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/currency_code",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/CurrencyCode"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/test_operation",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/parameters/TestOperation/schema"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/end_date",
+    "value": {
+      "type": "string",
+      "example": "15.08.2022, 14:51",
+      "description": "Срок окончания по ЗБ без учета продлений, дд.мм.гггг, чч:мм",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/end_time",
+    "value": {
+      "type": "string",
+      "example": "14:51:36",
+      "description": "Время окончания срока по ЗБ (чч:мм:сс) по московскому времени",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/status",
+    "value": {
+      "type": "integer",
+      "description": "Cостояния залогового билета:\n  * 1 - На реализации\n  * 2 - Открыт\n  * 3 - Просрочен\n  * 4 - Просрочен (готов к продаже)\n  * 5 - Закрыт\n",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "example": 2,
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/client_natural_person_id",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/NaturalPerson/properties/id"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/client_legal_person_id",
+    "value": {
+      "type": "integer",
+      "example": null,
+      "description": "ID клинета юр. лица",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/entity_id",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/Entity/properties/id"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/comment",
+    "value": {
+      "type": "string",
+      "example": "Коментарий",
+      "description": "Комментарий",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnTicket/properties/online_prolongation_url",
+    "value": {
+      "type": "string",
+      "example": "https://online.smartlombard.ru/public/online_prolongation/?org_id=1&workplace_id=1&token=70d6acbb9844376f7c9e1299e2fb4ca1&number=АА000001",
+      "description": "Cсылка на форму для онлайн-оплаты процентов",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/pawn_chain_id",
+    "value": {
+      "type": "integer",
+      "example": 8832,
+      "description": "ID цепочки операций ЗБ (сквозной ID первого ЗБ, в цепочке операций)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/client_natural_person_id",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/NaturalPerson/properties/id"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/client_legal_person_id",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/LegalPerson/properties/id"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Operation/properties/ad_channel_id",
+    "value": {
+      "description": "Рекламный канал",
+      "type": "integer",
+      "example": 10,
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/pawn_ticket_id",
+    "value": {
+      "type": "integer",
+      "example": 7832,
+      "description": "ID залогового билета к которой привязана Элементарная операция. (сквозной ID)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/pawn_chain_id",
+    "value": {
+      "type": "integer",
+      "example": 7832,
+      "description": "ID цепочки операций ЗБ (ID первого ЗБ, в цепочке операций) (сквозной ID)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/entity_id",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/Entity/properties/id"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/client_natural_person_id",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/NaturalPerson/properties/id"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/client_legal_person_id",
+    "value": {
+      "type": "number",
+      "example": null,
+      "description": "ID клинета юр. лица",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/ad_channel_id",
+    "value": {
+      "description": "Рекламный канал",
+      "type": "integer",
+      "example": 10,
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/type_sub_operation",
+    "value": {
+      "type": "string",
+      "description": "Тип операций. Варианты:\n  * repledge - перезалог\n  * dobor - добор\n  * sale_pledge - Вывод из залога\n  * part_buyout - частичный выкуп\n  * part_buyout_pawn_good - частичный выкуп имущества\n",
+      "enum": [
+        "repledge",
+        "dobor",
+        "sale_pledge",
+        "part_buyout",
+        "part_buyout_pawn_good"
+      ],
+      "example": "repledge",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/bank_account",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/BankDetail/properties/bank_account"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Operation/properties/pawn_good_id",
+    "value": {
+      "type": "integer",
+      "nullable": true,
+      "description": "ID имущества при изъятии."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Operation/properties/comment",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "description": "Комментарий к изъятию имущества."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/ElementaryOperation/properties/pawn_good_id",
+    "value": {
+      "type": "integer",
+      "nullable": true,
+      "description": "ID имущества при изъятии."
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/ElementaryOperation/properties/comment",
+    "value": {
+      "type": "string",
+      "nullable": true,
+      "description": "Комментарий к изъятию имущества."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/ElementaryOperation/properties/test_operation",
+    "value": {
+      "description": "Тестовая операция\n* 0 - Не тестовая операция\n* 1 - Тестовая операция\n",
+      "type": "integer",
+      "example": 1,
+      "enum": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/NaturalPerson/properties/photo_links",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ImagesLinks"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Good/properties/pc_component_extra",
+    "value": {
+      "type": "object",
+      "description": "Данные монитора.",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Haier",
+          "description": "Бренд монитора",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "example": "HT3728",
+          "description": "Модель монитора",
+          "nullable": true
+        }
+      },
+      "required": [
+        "brand",
+        "model"
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/public_id",
+    "value": {
+      "type": "integer",
+      "example": 7832,
+      "description": "ID товара в рамках профиля",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/pawn_good_id",
+    "value": {
+      "type": "integer",
+      "example": 7831,
+      "description": "ID имущества (если это товар, который вывели из ЗБ) (сквозной ID)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/name",
+    "value": {
+      "type": "string",
+      "example": "Кольцо",
+      "description": "Наименование имущества",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/serial_number",
+    "value": {
+      "type": "string",
+      "example": "355123456789123",
+      "description": "Серийный номер",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/buy_price",
+    "value": {
+      "type": "number",
+      "format": "float",
+      "example": 100,
+      "description": "Сумма скупки",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/profit",
+    "value": {
+      "type": "number",
+      "format": "float",
+      "example": 100,
+      "description": "Доход",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/sale_price",
+    "value": {
+      "type": "number",
+      "format": "float",
+      "example": 100,
+      "description": "Цена продажи",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/reward_price",
+    "value": {
+      "type": "number",
+      "format": "float",
+      "example": 100,
+      "description": "Цена вознаграждения",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/category_id",
+    "value": {
+      "type": "integer",
+      "example": 152,
+      "description": "ID категории",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/status",
+    "value": {
+      "type": "integer",
+      "example": 402,
+      "description": "Состояние. Варианты:\n  * 401 - Выведен из залога\n  * 402 - Скуплен\n  * 403 - Принят на реализацию\n  * 404 - Продан\n  * 405 - Продан с реализации\n  * 406 - Расчитан с клиентом\n  * 407 - Возвращен\n  * 408 - Снят с реализации\n  * 409 - Списан\n  * 410 - Конфискован\n  * 411 - Возвращен с реализации\n  * 412 - Препродажная подготовка\n",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/workplace_id",
+    "value": {
+      "type": "integer",
+      "example": 242,
+      "description": "ID филиала",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/entity_id",
+    "value": {
+      "type": "integer",
+      "example": 153,
+      "description": "ID юридического лица",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/client_id",
+    "value": {
+      "type": "integer",
+      "example": 24,
+      "description": "ID клиента",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/repair_price",
+    "value": {
+      "type": "number",
+      "format": "float",
+      "example": 100,
+      "description": "Цена ремонта",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/comment",
+    "value": {
+      "type": "string",
+      "example": "Полный комплект",
+      "description": "Комментарий",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/specification",
+    "value": {
+      "type": "string",
+      "example": "Цветной дисплей, Wi-Fi, bluetooth, GPS",
+      "description": "Спецификация",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/description",
+    "value": {
+      "type": "string",
+      "example": "После ремонта, продавать без гарантии",
+      "description": "Описание",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/gtin_code",
+    "value": {
+      "type": "string",
+      "example": "12546532587423",
+      "description": "GTIN код",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/sale_price",
+    "value": {
+      "type": "number",
+      "description": "Если всего один товар в договоре, то выводится его цена витрине, если товаров несколько - общая цена продажи (если значение в contract_type - \"2\")",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/reward",
+    "value": {
+      "type": "number",
+      "description": "Если всего один товар в договоре, то выводится его сумма вознаграждения, если товаров несколько - общая цена вознаграждения (если значение в contract_type - \"2\")",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/buy_price",
+    "value": {
+      "type": "number",
+      "description": "Если всего один товар в договоре, то выводится его cумма скупки, если товаров несколько - общая сумма скупки (если значение в contract_type - \"1\" или \"2\")",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/profit",
+    "value": {
+      "type": "number",
+      "description": "Если всего один товар в договоре, то выводится его доход, если товаров несколько - общий доход (для всех типов)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/sale_pledge_summ",
+    "value": {
+      "type": "number",
+      "description": "Сумма вывода из залога",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/repair_price",
+    "value": {
+      "type": "number",
+      "description": "Стоимость ремонта (если значение в contract_type - \"1\" или \"3\")",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/document_number",
+    "value": {
+      "type": "string",
+      "description": "Полный номер договора",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/currency_code",
+    "value": {
+      "type": "string",
+      "description": "Текстовый код валюты по ISO 4217",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/entity_id",
+    "value": {
+      "type": "integer",
+      "description": "ID Юр. лица договора",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/comment",
+    "value": {
+      "type": "string",
+      "description": "Общий комментарий",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Contract/properties/workplace_ids",
+    "value": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "description": "workplace_id - ID филиала",
+            "nullable": true
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "description": "workplace_id - ID филиала",
+            "nullable": true
+          }
+        }
+      ],
+      "description": "ID филиалов. Если после удаления дублей в индексах остаются пропуски, сервер возвращает объект с индексами как ключами."
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/images_links",
+    "value": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ImagesLinks"
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/images_links",
+    "value": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ImagesLinks"
+      },
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/phone_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для мобильных телефонов",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Apple",
+          "description": "Бренд телефона",
+          "nullable": true
+        },
+        "device_model": {
+          "type": "string",
+          "example": "Iphone 15",
+          "description": "Модель телефона",
+          "nullable": true
+        },
+        "memory_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Встроенная память (размер встроенного хранилища)",
+          "nullable": true
+        },
+        "color": {
+          "type": "string",
+          "example": "Красный",
+          "description": "Цвет телефона",
+          "nullable": true
+        },
+        "ram_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Оперативная память",
+          "nullable": true
+        },
+        "screen_condition_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "example": 2,
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "description": "Варианты обозначение cостояния экрана:\n  * 1 - Без дефектов\n  * 2 - 1–2 мелкие царапины\n  * 3 - Много мелких царапин\n  * 4 - Глубокие царапины\n  * 5 - Сколы, трещины\n  * 6 - Полосы и битые пиксели\n  * 7 - Пятна, блики или выгорание\n"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        },
+        "case_condition_id": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "example": 2,
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "description": "Варианты обозначение cостояния корпуса:\n  * 1 - Без дефектов\n  * 2 - Мелкие царапины\n  * 3 - Глубокие царапины\n  * 4 - Сколы, трещины\n  * 5 - Щели, зазоры\n  * 6 - Изгиб\n  * 7 - Вмятины\n  * 8 - Отслоение краски\n"
+            },
+            {
+              "enum": [
+                null
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/tablet_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для планшетов",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Haier",
+          "description": "Бренд планшета",
+          "nullable": true
+        },
+        "device_model": {
+          "type": "string",
+          "example": "G800",
+          "description": "Модель планшета",
+          "nullable": true
+        },
+        "sim_slot": {
+          "type": "string",
+          "example": "Есть",
+          "description": "Слот для сим карты",
+          "nullable": true
+        },
+        "memory_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Встроенная память (размер встроенного хранилища)",
+          "nullable": true
+        },
+        "color": {
+          "type": "string",
+          "example": "Красный",
+          "description": "Цвет планшета",
+          "nullable": true
+        },
+        "ram_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Оперативная память",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/clothes_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для Одежды",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Lacoste",
+          "description": "Бренд одежды",
+          "nullable": true
+        },
+        "clothes_size": {
+          "type": "string",
+          "example": "XXL",
+          "description": "Размер одежды",
+          "nullable": true
+        },
+        "shoes_type_id": {
+          "type": "integer",
+          "example": "1",
+          "description": "Тип обуви",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/kids_clothes_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для Для детей",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Lacoste",
+          "description": "Бренд одежды",
+          "nullable": true
+        },
+        "clothes_size": {
+          "type": "string",
+          "example": "XXL",
+          "description": "Размер одежды",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/tv_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для ТВ и видеотехники",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Haier",
+          "description": "Бренд телевизора",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "example": "HT3728",
+          "description": "Модель телевизора",
+          "nullable": true
+        },
+        "device_work": {
+          "type": "integer",
+          "example": 1,
+          "description": "Включается ли устройство\n  * 1 - Включается\n  * 2 - Не включается\n",
+          "nullable": true
+        },
+        "screen_flaws_id": {
+          "type": "array",
+          "description": "Только для телевизоров. Состояния экрана\n  * 1 - Без дефектов\n  * 2 - Мелкие царапины\n  * 3 - Крупные царапины\n  * 4 - Засветы\n  * 5 - Белые пятна\n  * 6 - Выгоревшие области\n  * 7 - Битые пиксели\n  * 8 - Вертикальные полосы\n  * 9 - Трещины, сколы\n  * 10 - Искажение цвета\n  * 11 - Не работает\n  * 12 - Разбит\n",
+          "items": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          },
+          "nullable": true
+        },
+        "case_flaws_id": {
+          "type": "array",
+          "description": "Только для телевизоров. Состояния корпуса\n  * 1 - Без дефектов\n  * 2 - Царапины\n  * 3 - Загрязнения\n  * 4 - Трещины\n  * 5 - Нет частей корпуса\n  * 6 - Вмятины или сколы\n",
+          "items": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/home_appliance_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для Техника для дома",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Bosch",
+          "description": "Бренд техники",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "example": "WAWH8640",
+          "description": "Модель бренда техники",
+          "nullable": true
+        },
+        "device_work": {
+          "type": "integer",
+          "example": 1,
+          "description": "Включается ли устройство :\n* 1 - Включается\n* 2 - Не включается\n",
+          "nullable": true
+        },
+        "useful_life": {
+          "type": "integer",
+          "example": 2,
+          "description": "Срок использования :\n* 1 - До 3 лет\n* 2 - 3-5 лет\n* 3 - Больше 5 лет\n",
+          "nullable": true
+        },
+        "warranty": {
+          "type": "integer",
+          "example": 2,
+          "description": "Гарантия :\n* 1 - Действует\n* 2 - Истекла\n* 3 - Не знаю\n",
+          "nullable": true
+        },
+        "case_flaws_id": {
+          "type": "array",
+          "example": [
+            3,
+            2,
+            1
+          ],
+          "items": {
+            "type": "integer"
+          },
+          "description": "Состояние корпуса :\n* 1 - Без дефектов\n* 2 - Царапины\n* 3 - Трещины\n* 4 - Вмятины, сколы\n* 5 - Нет частей корпуса\n* 6 - Загрязнения\n",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/Good/properties/tool_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для Инструментов",
+      "properties": {
+        "device_type": {
+          "type": "string",
+          "example": "Шуруповерт",
+          "description": "Тип инструмента",
+          "nullable": true
+        },
+        "brand": {
+          "type": "string",
+          "example": "Makita",
+          "description": "Бренд инструмента",
+          "nullable": true
+        },
+        "device_model": {
+          "type": "string",
+          "example": "Не указана",
+          "description": "Модель инструмента",
+          "nullable": true
+        },
+        "tool_type_id": {
+          "type": "integer",
+          "example": 1,
+          "description": "ID типа инструмента",
+          "nullable": true
+        },
+        "disc_diameter": {
+          "type": "string",
+          "example": "125",
+          "description": "Диаметр диска",
+          "nullable": true
+        },
+        "power_type": {
+          "type": "string",
+          "example": "Аккумуляторный",
+          "description": "Тип питания",
+          "nullable": true
+        },
+        "battery_voltage": {
+          "type": "string",
+          "example": "18.0",
+          "description": "Напряжение",
+          "nullable": true
+        },
+        "grinding_tool_type_id": {
+          "type": "integer",
+          "example": 3,
+          "description": "ID типа шлифмашинки",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "nullable": true
+        },
+        "cartridge_type_id": {
+          "type": "integer",
+          "nullable": true
+        },
+        "power_type_id": {
+          "type": "integer",
+          "nullable": true
+        },
+        "modes": {
+          "type": "integer",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/serial_number",
+    "value": {
+      "type": "string",
+      "example": "9063",
+      "description": "Серийный номер (не для всех типов категорий)",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/estimate_price",
+    "value": {
+      "type": "number",
+      "example": 1600.4,
+      "description": "Сумма оценки",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/currency_code",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/CurrencyCode"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/test_operation",
+    "value": {
+      "anyOf": [
+        {
+          "$ref": "#/components/parameters/TestOperation/schema"
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/description",
+    "value": {
+      "type": "string",
+      "example": "Описание",
+      "description": "Описание",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/comment",
+    "value": {
+      "type": "string",
+      "example": "Коментарий",
+      "description": "Коментарий",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/storage",
+    "value": {
+      "type": "string",
+      "example": "Склад",
+      "description": "",
+      "nullable": true
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/status",
+    "value": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "description": "Состояние залогового имущества:\n  * 1 - На реализации\n  * 2 - Реализован\n  * 3 - Заложен\n  * 4 - Заложен (просрочен)\n  * 5 - Выкуплен\n  * 6 - Готов к продаже\n  * 7 - Выведен из залога\n  * 8 - Изъят\n",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "example": 2
+        },
+        {
+          "enum": [
+            null
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/phone_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для мобильных телефонов",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Apple",
+          "description": "Модель телефона",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "nullable": true,
+          "description": "Модель устройства."
+        },
+        "memory_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Встроенная память (размер встроенного хранилища)",
+          "nullable": true
+        },
+        "color": {
+          "type": "string",
+          "example": "Красный",
+          "description": "Цвет телефона",
+          "nullable": true
+        },
+        "ram_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Оперативная память",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/tablet_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для планшетов",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Haier",
+          "description": "Бренд планшета",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "nullable": true,
+          "description": "Модель устройства."
+        },
+        "sim_slot": {
+          "type": "string",
+          "example": "Есть",
+          "description": "Слот для сим карты",
+          "nullable": true
+        },
+        "memory_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Встроенная память (размер встроенного хранилища)",
+          "nullable": true
+        },
+        "color": {
+          "type": "string",
+          "example": "Красный",
+          "description": "Цвет планшета",
+          "nullable": true
+        },
+        "ram_size": {
+          "type": "string",
+          "example": "128 Gb",
+          "description": "Оперативная память",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/clothes_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для Одежды",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Lacoste",
+          "description": "Бренд одежды",
+          "nullable": true
+        },
+        "clothes_size": {
+          "type": "string",
+          "example": "XXL",
+          "description": "Размер одежды",
+          "nullable": true
+        },
+        "shoes_type_id": {
+          "type": "integer",
+          "example": "1",
+          "description": "Тип обуви",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/components/schemas/PawnGood/properties/kids_clothes_extra",
+    "value": {
+      "type": "object",
+      "description": "Объект дополнительных полей для Для детей",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Lacoste",
+          "description": "Бренд одежды",
+          "nullable": true
+        },
+        "clothes_size": {
+          "type": "string",
+          "example": "XXL",
+          "description": "Размер одежды",
+          "nullable": true
+        }
+      }
+    }
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/PawnGood/properties/pc_component_extra",
+    "value": {
+      "type": "object",
+      "description": "Данные монитора.",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "example": "Haier",
+          "description": "Бренд монитора",
+          "nullable": true
+        },
+        "model": {
+          "type": "string",
+          "example": "HT3728",
+          "description": "Модель монитора",
+          "nullable": true
+        }
+      },
+      "required": [
+        "brand",
+        "model"
+      ]
+    }
+  }
+]

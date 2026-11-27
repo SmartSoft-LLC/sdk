@@ -1,0 +1,36 @@
+name: Node.js SDK
+on:
+  push:
+    paths:
+      - '.github/workflows/node.yml'
+      - 'spec/**'
+      - 'tools/**'
+      - 'tests/fixtures/**'
+      - 'sdk/typescript/**'
+  pull_request:
+    paths:
+      - '.github/workflows/node.yml'
+      - 'spec/**'
+      - 'tools/**'
+      - 'tests/fixtures/**'
+      - 'sdk/typescript/**'
+jobs:
+  node:
+    name: Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22', '24']
+    defaults:
+      run:
+        working-directory: sdk/typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: sdk/typescript/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm pack

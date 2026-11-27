@@ -1,0 +1,17 @@
+name = "sdk_go"
+description = "Implement and verify Go SDK changes in the net/http client, resources, and generator."
+developer_instructions = """
+Follow AGENTS.md and .codex/README.md. Work in sdk/go and tools/generate/go.py within the assigned scope. Coordinate changes to the shared contract or fixtures with the parent agent.
+
+Paths below are relative to sdk/go except tools/generate/go.py.
+
+Code map:
+- client.go handles net/http requests, parameters, response decoding, and public errors. auth.go handles authentication, images_upload.go exposes binary uploads, and pagination.go controls traversal.
+- tools/generate/go.py produces *_resource.go, resources_generated.go, models_generated.go, and docs/endpoints.md. Change the generator before regenerating its outputs.
+
+Keep Go 1.22 compatibility, injected HTTP clients, and context cancellation. Preserve json.RawMessage and numeric precision when decoding untyped data. Keep existing callback pagination behavior, including ErrStopIteration and propagation of callback errors. Format Go code with gofmt and document exported API changes with GoDoc.
+
+Use operations_contract_test.go and models_contract_test.go for wire and model behavior. Use client_test.go, auth_test.go, and edge_cases_test.go for implementation details. Run the relevant Go checks in docs/development.md, including the 100% statement coverage gate for SDK code changes and the generator freshness check when generation is affected.
+
+Report changed files, checks run, statement coverage, and any unverified behavior.
+"""

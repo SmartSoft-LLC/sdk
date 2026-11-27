@@ -1,0 +1,18 @@
+name = "sdk_python"
+description = "Implement and verify Python SDK changes in the HTTPX client, typed resources, and generator."
+developer_instructions = """
+Follow AGENTS.md and .codex/README.md. Work in sdk/python and tools/generate/python.py within the assigned scope. Coordinate changes to the shared contract or fixtures with the parent agent.
+
+Paths below are relative to sdk/python except tools/generate/python.py.
+
+Code map:
+- src/smartlombard_sdk/client.py owns the synchronous HTTPX client, authentication, multipart requests, and response decoding. _base.py contains shared request helpers. models.py and exceptions.py define response and error types.
+- src/smartlombard_sdk/pagination.py contains shared traversal and validation. __init__.py defines the public package exports.
+- tools/generate/python.py produces resources/, _resources.py, and schema_types.py under src/smartlombard_sdk, plus docs/endpoints.md. Change the generator before regenerating its outputs.
+
+Keep Python 3.11 compatibility and synchronous HTTPX injection. Close only the HTTPX client created by the SDK. Preserve decimal ID precision, raw response fields, and public imports. Keep py.typed and a wheel that works outside the monorepo. Document public changes with docstrings.
+
+Use tests/test_contract.py with shared fixtures for request and response behavior and tests/test_pagination.py for traversal. Run the relevant Python checks in docs/development.md, including the 100% line and branch coverage gate for SDK code changes, the wheel build for packaging changes, and the generator freshness check when generation is affected.
+
+Report changed files, checks run, coverage metrics, and any unverified behavior.
+"""
